@@ -1,0 +1,122 @@
+<!-- task03-quiz.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz App</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      background: #1e1e1e;
+      color: white;
+    }
+
+    .question {
+      margin-bottom: 20px;
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px;
+      font-size: 16px;
+      background: #444;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>Quiz App</h1>
+  <div class="question" id="question"></div>
+  <div id="options"></div>
+  <div id="score"></div>
+
+  <script>
+    const quiz = [
+      {
+        q: "1. What is the capital of France?",
+        options: ["Berlin", "Paris", "Rome", "Madrid"],
+        answer: "Paris"
+      },
+      {
+        q: "2. 2 + 2 = ?",
+        options: ["3", "4", "5", "22"],
+        answer: "4"
+      },
+      {
+        q: "3. Which language runs in a browser?",
+        options: ["Python", "Java", "C++", "JavaScript"],
+        answer: "JavaScript"
+      },
+      {
+        q: "4. Which of the following is a client-side scripting language?",
+        options: ["PHP","Java","JavaScript","Python"],
+        answer: "JavaScript"
+      },
+      {
+        q: "5. What is the purpose of CSS in web development?",
+        options: ["Define logic","Style the webpage","Connect to the database","Encrypt user data"],
+        answer: "Style the webpage"
+      },
+      {
+        q: "6. What is the default port for HTTP?",
+        options: ["20" ,"21" ,"80" ,"443"],
+        answer: "80"
+      },
+      {
+        q: "7. Which language is used for styling web pages?",
+        options: ["HTML","JQUERY","CSS","XML"],
+        answer: "CSS"
+      },
+      {
+        q: "8. What is Bootstrap used for?",
+        options: ["Creating databases","Responsive design and layout","Backend processing","API development"],
+        answer: "Responsive design and layout"
+      },
+      {
+        q: "9. Which of the following is not a web browser?",
+        options: ["Chrome","Firefox","Safari","GitHub"],
+        answer: "GitHub"
+      },
+      {
+        q: "10. What does HTML stand for?",
+        options: ["Hyper Trainer Marking Language","Hyper Text Markup Language","Hyper Text Marketing Language","Hyper Text Mark Language"],
+        answer: "Hyper Text Markup Language"
+      },
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      if (current >= quiz.length) {
+        document.getElementById("question").textContent = "Quiz Completed!";
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("score").textContent = "Your Score: " + score;
+        return;
+      }
+
+      document.getElementById("question").textContent = quiz[current].q;
+      const opts = quiz[current].options.map((opt, i) => 
+        `<button onclick="checkAnswer(${i})">${opt}</button>`
+      ).join("");
+      document.getElementById("options").innerHTML = opts;
+    }
+
+     function checkAnswer(index) {
+     if (quiz[current].options[index] === quiz[current].answer) score++;
+     current++;
+     loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
